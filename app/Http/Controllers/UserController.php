@@ -224,7 +224,7 @@ class UserController extends Controller
                 'nik' => 'required|numeric|digits:16|unique:warga,nik,' . $user->warga_id,
                 'nama_lengkap' => 'required|string|max:255',
                 'tempat_lahir' => 'required|string|max:100',
-                'tanggal_lahir' => 'required|date',
+                'tanggal_lahir' => 'required|date|before_or_equal:today',
                 'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
                 'agama' => 'nullable|in:Islam,Kristen,Katolik,Hindu,Buddha,Konghucu',
                 'pendidikan' => 'nullable|string|max:50',

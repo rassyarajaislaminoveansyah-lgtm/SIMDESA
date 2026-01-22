@@ -127,11 +127,27 @@ class PermohonanController extends Controller
         
         if (isset($formSchemas[$templateSlug])) {
             foreach ($formSchemas[$templateSlug] as $fieldName => $fieldConfig) {
+                $fieldRules = [];
+                
                 if ($fieldConfig['required']) {
-                    $rules["form_data.{$fieldName}"] = 'required';
+                    $fieldRules[] = 'required';
                 } else {
-                    $rules["form_data.{$fieldName}"] = 'nullable';
+                    $fieldRules[] = 'nullable';
                 }
+
+                // Add date validation if type is date
+                if ($fieldConfig['type'] === 'date') {
+                    $fieldRules[] = 'date';
+                    $fieldRules[] = 'before_or_equal:today';
+                }
+
+                // Add NIK specific validation
+                if ($fieldName === 'nik') {
+                    $fieldRules[] = 'numeric';
+                    $fieldRules[] = 'digits:16';
+                }
+
+                $rules["form_data.{$fieldName}"] = $fieldRules;
             }
         }
 

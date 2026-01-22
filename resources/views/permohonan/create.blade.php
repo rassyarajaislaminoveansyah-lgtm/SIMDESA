@@ -187,7 +187,11 @@ document.getElementById('layanan_id').addEventListener('change', function() {
                             formHtml += `<input type="number" class="form-control" id="form_data_${fieldName}" name="form_data[${fieldName}]" ${field.required ? 'required' : ''} ${field.min ? `min="${field.min}"` : ''} placeholder="${field.placeholder || ''}">`;
                         } else {
                             // text, date, time
-                            formHtml += `<input type="${field.type}" class="form-control" id="form_data_${fieldName}" name="form_data[${fieldName}]" ${field.required ? 'required' : ''} placeholder="${field.placeholder || ''}">`;
+                            const isDate = field.type === 'date';
+                            const maxAttr = isDate ? `max="${new Date().toISOString().split('T')[0]}"` : '';
+                            const maxLengthAttr = field.maxlength ? `maxlength="${field.maxlength}"` : '';
+                            const numericAttr = field.numeric ? 'inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, \'\')"' : '';
+                            formHtml += `<input type="${field.type}" class="form-control" id="form_data_${fieldName}" name="form_data[${fieldName}]" ${field.required ? 'required' : ''} ${maxAttr} ${maxLengthAttr} ${numericAttr} placeholder="${field.placeholder || ''}">`;
                         }
                         
                         formHtml += `</div>`;

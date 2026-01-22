@@ -87,7 +87,8 @@
                                 <label for="tanggal_lahir" class="form-label">Tanggal Lahir <span
                                         class="text-danger">*</span></label>
                                 <input type="date" class="form-control @error('tanggal_lahir') is-invalid @enderror"
-                                    id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" required>
+                                    id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}" 
+                                    required max="{{ date('Y-m-d') }}">
                                 @error('tanggal_lahir')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

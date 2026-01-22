@@ -15,9 +15,9 @@ class ReCaptcha implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        // Debug mode: bypass reCAPTCHA validation di localhost
-        if (app()->environment('local') && request()->getHost() === 'localhost') {
-            \Log::info('reCAPTCHA bypassed in debug mode');
+        // Debug mode: bypass reCAPTCHA validation di localhost atau 127.0.0.1
+        if (app()->environment('local') && (request()->getHost() === 'localhost' || request()->getHost() === '127.0.0.1')) {
+            \Log::info('reCAPTCHA bypassed in local development mode');
             return;
         }
 

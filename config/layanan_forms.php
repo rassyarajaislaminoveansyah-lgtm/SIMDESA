@@ -20,7 +20,9 @@ $commonPersonalFields = [
         'type' => 'text',
         'label' => 'NIK',
         'required' => true,
-        'placeholder' => '16 digit NIK'
+        'placeholder' => '16 digit NIK',
+        'maxlength' => 16,
+        'numeric' => true
     ],
     'tempat_lahir' => [
         'type' => 'text',

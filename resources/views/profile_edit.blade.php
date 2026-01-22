@@ -136,7 +136,10 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="tanggal_lahir" class="form-label small fw-bold text-muted">TANGGAL LAHIR</label>
-                            <input type="date" class="form-control shadow-xs @error('tanggal_lahir') is-invalid @enderror" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir', $user->warga->tanggal_lahir?->format('Y-m-d')) }}" required {{ !$user->isAdmin() ? 'readonly' : '' }}>
+                            <input type="date" class="form-control shadow-xs @error('tanggal_lahir') is-invalid @enderror" 
+                                   id="tanggal_lahir" name="tanggal_lahir" 
+                                   value="{{ old('tanggal_lahir', $user->warga->tanggal_lahir?->format('Y-m-d')) }}" 
+                                   required max="{{ date('Y-m-d') }}" {{ !$user->isAdmin() ? 'readonly' : '' }}>
                             @error('tanggal_lahir')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

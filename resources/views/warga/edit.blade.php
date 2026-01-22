@@ -74,7 +74,9 @@
                         <div class="col-md-6 mb-3">
                             <label for="tanggal_lahir" class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
                             <input type="date" class="form-control @error('tanggal_lahir') is-invalid @enderror" 
-                                   id="tanggal_lahir" name="tanggal_lahir" value="{{ $warga->tanggal_lahir ? \Carbon\Carbon::parse($warga->tanggal_lahir)->format('d-m-Y') : '' }}" required>
+                                   id="tanggal_lahir" name="tanggal_lahir" 
+                                   value="{{ $warga->tanggal_lahir ? \Carbon\Carbon::parse($warga->tanggal_lahir)->format('Y-m-d') : '' }}" 
+                                   required max="{{ date('Y-m-d') }}">
                             @error('tanggal_lahir')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

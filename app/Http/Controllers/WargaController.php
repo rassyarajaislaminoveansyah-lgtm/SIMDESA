@@ -29,7 +29,7 @@ class WargaController extends Controller
             'nik' => 'required|numeric|unique:warga|digits:16',
             'nama_lengkap' => 'required|string|max:255',
             'tempat_lahir' => 'required|string|max:100',
-            'tanggal_lahir' => 'required|date',
+            'tanggal_lahir' => 'required|date|before_or_equal:today',
             'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
             'alamat' => 'nullable|string',
             'agama' => 'nullable|in:Islam,Kristen,Katolik,Hindu,Buddha,Konghucu',
@@ -46,6 +46,7 @@ class WargaController extends Controller
             'nik.digits' => 'NIK harus 16 digit',
             'nama_lengkap.required' => 'Nama lengkap wajib diisi',
             'tanggal_lahir.required' => 'Tanggal lahir wajib diisi',
+            'tanggal_lahir.before_or_equal' => 'Tanggal lahir tidak boleh tanggal di masa depan',
             'jenis_kelamin.required' => 'Jenis kelamin wajib dipilih',
         ]);
 
@@ -74,7 +75,7 @@ class WargaController extends Controller
             'nik' => 'required|numeric|digits:16|unique:warga,nik,' . $id,
             'nama_lengkap' => 'required|string|max:255',
             'tempat_lahir' => 'required|string|max:100',
-            'tanggal_lahir' => 'required|date',
+            'tanggal_lahir' => 'required|date|before_or_equal:today',
             'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
             'alamat' => 'nullable|string',
             'agama' => 'nullable|in:Islam,Kristen,Katolik,Hindu,Buddha,Konghucu',

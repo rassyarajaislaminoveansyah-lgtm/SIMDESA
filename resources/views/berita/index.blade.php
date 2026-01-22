@@ -36,7 +36,7 @@
                                 <span class="badge {{ $item->kategori == 'Pengumuman' ? 'bg-warning' : ($item->kategori == 'Kegiatan' ? 'bg-info' : 'bg-primary') }}">
                                     {{ $item->kategori }}
                                 </span>
-                                <small class="text-muted">{{ $item->published_at->format('d M Y') }}</small>
+                                <small class="text-muted">{{ $item->published_at ? $item->published_at->format('d M Y') : '-' }}</small>
                             </div>
                             <h5 class="card-title fw-bold">
                                 <a href="{{ route('berita.show', $item->slug) }}" class="text-decoration-none text-dark">{{ $item->judul }}</a>

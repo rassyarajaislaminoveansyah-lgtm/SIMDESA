@@ -191,7 +191,8 @@
                                         <span class="input-group-text"><i class="fas fa-id-card"></i></span>
                                         <input type="text" class="form-control @error('nik') is-invalid @enderror"
                                             id="nik" name="nik" value="{{ old('nik') }}" required placeholder="16 digit NIK"
-                                            maxlength="16" pattern="\d{16}" title="NIK harus 16 digit angka">
+                                            maxlength="16" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                            title="NIK harus 16 digit angka">
                                     </div>
                                     @error('nik')
                                         <div class="invalid-feedback d-block small">{{ $message }}</div>

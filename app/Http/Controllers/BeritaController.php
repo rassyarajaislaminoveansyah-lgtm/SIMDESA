@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class BeritaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         if ($user->isAdmin() || $user->isKepalaDesa()) {
