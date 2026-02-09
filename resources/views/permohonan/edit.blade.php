@@ -38,21 +38,22 @@
                         </div>
                     </div>
 
-                    <!-- Layanan -->
+                    <!-- Layanan (Read-Only for Admin) -->
                     <div class="mb-3">
                         <label for="layanan_id" class="form-label">Layanan <span class="text-danger">*</span></label>
-                        <select class="form-control @error('layanan_id') is-invalid @enderror" 
-                                id="layanan_id" name="layanan_id" required>
-                            @foreach($layanans as $layanan)
-                                <option value="{{ $layanan->id }}" 
-                                    {{ old('layanan_id', $permohonan->layanan_id) == $layanan->id ? 'selected' : '' }}>
-                                    {{ $layanan->nama_layanan }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('layanan_id')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        
+                        <!-- Display as read-only text -->
+                        <div class="form-control bg-light" style="cursor: not-allowed;">
+                            {{ $permohonan->layanan->nama_layanan }}
+                        </div>
+                        
+                        <!-- Hidden input to submit the value -->
+                        <input type="hidden" name="layanan_id" value="{{ $permohonan->layanan_id }}">
+                        
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Jenis layanan tidak dapat diubah setelah pengajuan dibuat
+                        </small>
                     </div>
 
                     <!-- Status -->
@@ -91,12 +92,18 @@
                     </div>
 
 
-                    <!-- Tanggal Selesai -->
+
+                    <!-- Tanggal Selesai (Date Only, Future Dates) -->
                     <div class="mb-3">
                         <label for="tanggal_selesai" class="form-label">Tanggal Selesai</label>
-                        <input type="datetime-local" class="form-control @error('tanggal_selesai') is-invalid @enderror" 
+                        <input type="date" class="form-control @error('tanggal_selesai') is-invalid @enderror" 
                                id="tanggal_selesai" name="tanggal_selesai" 
-                               value="{{ old('tanggal_selesai', $permohonan->tanggal_selesai ? $permohonan->tanggal_selesai->format('Y-m-d\TH:i') : '') }}">
+                               min="{{ date('Y-m-d') }}"
+                               value="{{ old('tanggal_selesai', $permohonan->tanggal_selesai ? $permohonan->tanggal_selesai->format('Y-m-d') : '') }}">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Hanya dapat memilih tanggal hari ini atau kedepan
+                        </small>
                         @error('tanggal_selesai')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -186,7 +193,8 @@
 <script>
 function setSelesai() {
     document.getElementById('status_id').value = 4; // Selesai
-    document.getElementById('tanggal_selesai').value = new Date().toISOString().slice(0, 16);
+    // Set tanggal hari ini (YYYY-MM-DD format, tanpa jam)
+    document.getElementById('tanggal_selesai').value = new Date().toISOString().slice(0, 10);
     document.getElementById('processor_user_id').value = {{ auth()->id() }}; // Current user sebagai processor
 }
 </script>

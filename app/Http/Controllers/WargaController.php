@@ -100,4 +100,41 @@ class WargaController extends Controller
         return redirect()->route('warga.index')
             ->with('success', 'Data warga berhasil dihapus.');
     }
+
+    /**
+     * API: Search warga by NIK for auto-fill feature
+     * Returns warga data if found, used in service request form
+     */
+    public function searchByNik($nik)
+    {
+        // Validate NIK format (must be 16 digits)
+        if (!preg_match('/^\d{16}$/', $nik)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'NIK harus terdiri dari 16 digit angka'
+            ], 400);
+        }
+        
+        // Search warga by NIK
+        $warga = Warga::where('nik', $nik)->first();
+        
+        if ($warga) {
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'nik' => $warga->nik,
+                    'nama' => $warga->nama_lengkap,
+                    'tempat_lahir' => $warga->tempat_lahir,
+                    'tanggal_lahir' => $warga->tanggal_lahir->format('Y-m-d'),
+                    'jenis_kelamin' => $warga->jenis_kelamin,
+                    'agama' => $warga->agama,
+                ]
+            ]);
+        }
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'NIK tidak ditemukan dalam database warga'
+        ], 404);
+    }
 }

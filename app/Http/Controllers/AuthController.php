@@ -166,7 +166,7 @@ class AuthController extends Controller
 
 
             return redirect()->route('dashboard')
-                ->with('success', 'Akun Anda berhasil dibuat dan terhubung dengan data warga!');
+                ->with('success', 'Hallo selamat datang di layanan desa Sidokare');
 
         } catch (\Exception $e) {
             DB::rollBack();

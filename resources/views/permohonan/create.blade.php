@@ -57,6 +57,15 @@
                                 Isi data berikut dengan lengkap. Data ini akan digunakan untuk mencetak surat.
                             </small>
                         </div>
+                        
+                        <!-- NIK Auto-fill Status Alert -->
+                        <div class="alert alert-success py-2 mb-3" id="nik-info" style="display: none;">
+                            <small>
+                                <i class="fas fa-check-circle me-1"></i>
+                                <span id="nik-message"></span>
+                            </small>
+                        </div>
+                        
                         <!-- Forms will be rendered here by JavaScript -->
                         <div id="dynamic-form-fields"></div>
                     </div>
@@ -173,8 +182,15 @@ document.getElementById('layanan_id').addEventListener('change', function() {
                         }
                         formHtml += `</label>`;
                         
+                        // **SPECIAL HANDLING FOR NIK FIELD** - Auto-fill trigger
+                        if (fieldName === 'nik') {
+                            const maxLengthAttr = field.maxlength || '16';
+                            const numericAttr = 'inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, \'\')"';
+                            formHtml += `<input type="text" class="form-control" id="form_data_${fieldName}" name="form_data[${fieldName}]" ${field.required ? 'required' : ''} maxlength="${maxLengthAttr}" ${numericAttr} onblur="searchWargaByNik(this.value)" placeholder="${field.placeholder || 'Ketik NIK 16 digit'}">`;
+                            formHtml += `<small class="text-muted"><i class="fas fa-info-circle me-1"></i>Ketik NIK dan tekan Tab/klik di luar untuk auto-fill data</small>`;
+                        }
                         // Render input based on type
-                        if (field.type === 'select') {
+                        else if (field.type === 'select') {
                             formHtml += `<select class="form-control" id="form_data_${fieldName}" name="form_data[${fieldName}]" ${field.required ? 'required' : ''}>`;
                             formHtml += `<option value="">-- Pilih --</option>`;
                             field.options.forEach(option => {
@@ -315,6 +331,63 @@ document.getElementById('layanan_id').addEventListener('change', function() {
         `;
     }
 });
+
+// **NIK AUTO-FILL FUNCTION**
+// Called when user finishes typing NIK (onblur event)
+function searchWargaByNik(nik) {
+    // Reset info message
+    const nikInfo = document.getElementById('nik-info');
+    const nikMessage = document.getElementById('nik-message');
+    nikInfo.style.display = 'none';
+    
+    // Validate NIK length - must be exactly 16 digits
+    if (!nik || nik.length !== 16) {
+        return; // Don't search if not 16 digits
+    }
+    
+    // Show loading indicator
+    nikInfo.className = 'alert alert-info py-2 mb-3';
+    nikInfo.style.display = 'block';
+    nikMessage.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Mencari data warga...';
+    
+    // Fetch data from API
+    fetch(`/api/warga/search-by-nik/${nik}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Data found - auto-fill fields
+                if (document.getElementById('form_data_nama')) {
+                    document.getElementById('form_data_nama').value = data.data.nama;
+                }
+                if (document.getElementById('form_data_tempat_lahir')) {
+                    document.getElementById('form_data_tempat_lahir').value = data.data.tempat_lahir;
+                }
+                if (document.getElementById('form_data_tanggal_lahir')) {
+                    document.getElementById('form_data_tanggal_lahir').value = data.data.tanggal_lahir;
+                }
+                if (document.getElementById('form_data_jenis_kelamin')) {
+                    document.getElementById('form_data_jenis_kelamin').value = data.data.jenis_kelamin;
+                }
+                if (document.getElementById('form_data_agama')) {
+                    document.getElementById('form_data_agama').value = data.data.agama;
+                }
+                
+                // Show success message
+                nikInfo.className = 'alert alert-success py-2 mb-3';
+                nikMessage.innerHTML = `<i class="fas fa-check-circle me-1"></i>Data warga ditemukan: <strong>${data.data.nama}</strong>. Field telah terisi otomatis.`;
+                
+            } else {
+                // Data not found
+                nikInfo.className = 'alert alert-warning py-2 mb-3';
+                nikMessage.innerHTML = `<i class="fas fa-exclamation-triangle me-1"></i>NIK tidak ditemukan di database. Silakan isi data secara manual.`;
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching warga data:', error);
+            nikInfo.className = 'alert alert-danger py-2 mb-3';
+            nikMessage.innerHTML = '<i class="fas fa-times-circle me-1"></i>Terjadi kesalahan saat mencari data. Silakan isi manual.';
+        });
+}
 
 // Trigger change jika ada layanan_id di URL
 @if(request('layanan_id'))

@@ -126,6 +126,10 @@ Route::middleware(['auth'])->group(function () {
     // API: Get form schema for layanan (for dynamic form rendering)
     Route::get('/api/layanan/{layanan}/form-schema', [PermohonanController::class, 'getFormSchema'])
         ->name('api.layanan.form-schema');
+    
+    // API: Search warga by NIK for auto-fill feature
+    Route::get('/api/warga/search-by-nik/{nik}', [WargaController::class, 'searchByNik'])
+        ->name('api.warga.search-by-nik');
 
     // ==================== FILE OPERATIONS (SECURE DOWNLOAD/UPLOAD) ====================
     // Secure file download and stream (all authenticated users with proper authorization)

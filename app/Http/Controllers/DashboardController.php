@@ -208,6 +208,30 @@ class DashboardController extends Controller
             ->take(3)
             ->get();
 
-        return view('welcome', compact('stats', 'latestBerita'));
+        // Financial transparency data (public)
+        $totalMasuk = \App\Models\Keuangan::where('tipe', 'masuk')->sum('jumlah');
+        $totalKeluar = \App\Models\Keuangan::where('tipe', 'keluar')->sum('jumlah');
+        
+        $kategoriMasukTerbesar = \App\Models\Keuangan::where('tipe', 'masuk')
+            ->select('kategori', DB::raw('SUM(jumlah) as total'))
+            ->groupBy('kategori')
+            ->orderBy('total', 'desc')
+            ->first();
+            
+        $kategoriKeluarTerbesar = \App\Models\Keuangan::where('tipe', 'keluar')
+            ->select('kategori', DB::raw('SUM(jumlah) as total'))
+            ->groupBy('kategori')
+            ->orderBy('total', 'desc')
+            ->first();
+        
+        $keuangan = [
+            'total_masuk' => $totalMasuk,
+            'total_keluar' => $totalKeluar,
+            'saldo' => $totalMasuk - $totalKeluar,
+            'kategori_masuk_terbesar' => $kategoriMasukTerbesar,
+            'kategori_keluar_terbesar' => $kategoriKeluarTerbesar,
+        ];
+
+        return view('welcome', compact('stats', 'latestBerita', 'keuangan'));
     }
 }

@@ -227,7 +227,10 @@ class PermohonanController extends Controller
 
         $layanans = Layanan::all();
         $statuses = Status::where('group_key', 'pengajuan')->get();
-        $processors = User::whereIn('role_id', [2, 3])->get();
+        
+        // Only get Admin users (role_id = 2) as processors
+        // Kepala Desa uses /approval route, not this edit form
+        $processors = User::where('role_id', 2)->get();
 
         return view('permohonan.edit', compact('permohonan', 'layanans', 'statuses', 'processors'));
     }

@@ -445,6 +445,174 @@
             z-index: 2;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
+
+        /* Transparansi Keuangan Styles */
+        .transparency-section {
+            background: linear-gradient(135deg, #f8fdf9 0%, #ffffff 100%);
+        }
+
+        .keuangan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .keuangan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--secondary-green));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .keuangan-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(45, 125, 62, 0.25);
+            border-color: var(--secondary-green);
+        }
+
+        .keuangan-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .keuangan-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(45, 125, 62, 0.3);
+        }
+
+        .keuangan-card:hover .keuangan-icon {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 8px 25px rgba(45, 125, 62, 0.5);
+        }
+
+        .apbdes-card .keuangan-icon {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.3);
+        }
+
+        .income-card .keuangan-icon {
+            background: linear-gradient(135deg, #388e3c 0%, #66bb6a 100%);
+            box-shadow: 0 5px 15px rgba(56, 142, 60, 0.3);
+        }
+
+        .expense-card .keuangan-icon {
+            background: linear-gradient(135deg, #d32f2f 0%, #ef5350 100%);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+
+        .realization-card .keuangan-icon {
+            background: linear-gradient(135deg, #f57c00 0%, #ffa726 100%);
+            box-shadow: 0 5px 15px rgba(245, 124, 0, 0.3);
+        }
+
+        .keuangan-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .keuangan-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .keuangan-desc {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .keuangan-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 3px 10px rgba(45, 125, 62, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .keuangan-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(45, 125, 62, 0.5);
+        }
+
+        .expense-badge {
+            background: linear-gradient(135deg, #d32f2f, #ef5350);
+            box-shadow: 0 3px 10px rgba(211, 47, 47, 0.3);
+        }
+
+        .transparency-note {
+            background: linear-gradient(135deg, rgba(45, 125, 62, 0.05), rgba(76, 175, 80, 0.05));
+            border-left: 4px solid var(--secondary-green);
+            padding: 20px 25px;
+            border-radius: 10px;
+        }
+
+        .transparency-note p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .transparency-note .btn-outline-success {
+            border-width: 2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .transparency-note .btn-outline-success:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(45, 125, 62, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .keuangan-number {
+                font-size: 1.3rem;
+            }
+
+            .keuangan-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .keuangan-card {
+                padding: 25px 20px;
+            }
+        }
     </style>
 </head>
 
@@ -470,6 +638,9 @@
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item">
                         <a class="nav-link" href="#news">Kabar Desa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#transparency">Transparansi</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#features">Layanan</a>
@@ -662,7 +833,107 @@
         </div>
     </section>
 
+    <!-- Transparansi Keuangan Desa Section -->
+    <section class="transparency-section py-5 bg-white" id="transparency">
+        <div class="container py-4">
+            <h2 class="section-title">
+                <i class="fas fa-coins me-2"></i>Transparansi Keuangan Desa
+            </h2>
+            <p class="section-subtitle">Informasi pengelolaan anggaran desa untuk akuntabilitas publik</p>
+
+            <div class="row g-4">
+                <!-- Card APBDes -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="keuangan-card apbdes-card">
+                        <div class="keuangan-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="keuangan-label">Total APBDes</div>
+                        <div class="keuangan-number">Rp {{ number_format($keuangan['saldo'], 0, ',', '.') }}</div>
+                        <div class="keuangan-desc">Saldo Tersisa</div>
+                    </div>
+                </div>
+
+                <!-- Card Pemasukan -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="keuangan-card income-card">
+                        <div class="keuangan-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="keuangan-label">Total Pemasukan</div>
+                        <div class="keuangan-number">Rp {{ number_format($keuangan['total_masuk'], 0, ',', '.') }}</div>
+                        @if($keuangan['kategori_masuk_terbesar'])
+                            <div class="keuangan-badge">
+                                <i class="fas fa-star me-1"></i>{{ $keuangan['kategori_masuk_terbesar']->kategori }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Card Pengeluaran -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="keuangan-card expense-card">
+                        <div class="keuangan-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="keuangan-label">Total Pengeluaran</div>
+                        <div class="keuangan-number">Rp {{ number_format($keuangan['total_keluar'], 0, ',', '.') }}</div>
+                        @if($keuangan['kategori_keluar_terbesar'])
+                            <div class="keuangan-badge expense-badge">
+                                <i class="fas fa-star me-1"></i>{{ $keuangan['kategori_keluar_terbesar']->kategori }}
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Card Realisasi -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="keuangan-card realization-card">
+                        <div class="keuangan-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="keuangan-label">Realisasi Anggaran</div>
+                        <div class="keuangan-number">
+                            @php
+                                $realisasi = $keuangan['total_masuk'] > 0 
+                                    ? ($keuangan['total_keluar'] / $keuangan['total_masuk'] * 100) 
+                                    : 0;
+                            @endphp
+                            {{ number_format($realisasi, 1) }}%
+                        </div>
+                        <div class="progress mt-2" style="height: 8px;">
+                            <div class="progress-bar bg-success" role="progressbar" 
+                                style="width: {{ min($realisasi, 100) }}%" 
+                                aria-valuenow="{{ $realisasi }}" 
+                                aria-valuemin="0" 
+                                aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Note -->
+            <div class="transparency-note mt-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Data keuangan diperbarui secara real-time. Untuk informasi lebih lengkap, silakan login ke dashboard.
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                        <a href="{{ route('login') }}" class="btn btn-outline-success">
+                            <i class="fas fa-chart-line me-2"></i>Lihat Detail Lengkap
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Stats Section -->
+
     <section class="stats-section" id="stats">
         <div class="container">
             <div class="row">
